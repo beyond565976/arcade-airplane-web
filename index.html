@@ -13,23 +13,173 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='10,2 62,2 62,54 54,62 2,62 2,10' fill='%23050a14' stroke='%2356dcf8' stroke-width='2.5'/%3E%3Cpath d='M32 10 L40 30 L52 38 L52 43 L37 39 L35 51 L41 54 L32 52 L23 54 L29 51 L27 39 L12 43 L12 38 L24 30 Z' fill='%23eef5fb'/%3E%3Cpath d='M32 14 L35 28 L32 45 L29 28 Z' fill='%2356dcf8'/%3E%3C/svg%3E"
     />
     <title>霓虹天穹 · 苍穹截击</title>
-    <script type="module" crossorigin src="/arcade-airplane-web/assets/index-DfL3kqV5.js"></script>
-    <link rel="stylesheet" crossorigin href="/arcade-airplane-web/assets/index-Uu8RHfhF.css">
+    <style>
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 14px;
+        background: radial-gradient(ellipse at 50% 42%, #103248, #040b16 75%);
+        color: #56dcf8;
+        font: 13px/1.6 system-ui, -apple-system, sans-serif;
+        letter-spacing: 0.16em;
+      }
+      #splash svg {
+        width: 84px;
+        height: 84px;
+        margin-bottom: 4px;
+        filter: drop-shadow(0 0 18px rgba(86, 220, 248, 0.55));
+        animation: jetHover 1.6s ease-in-out infinite alternate;
+      }
+      #splash strong {
+        color: #eef5fb;
+        font-size: clamp(24px, 6vw, 32px);
+        letter-spacing: 0.24em;
+        padding-left: 0.24em;
+      }
+      #splash [data-loading-text] {
+        color: #a2cadd;
+        font-size: 12px;
+      }
+      @keyframes jetHover {
+        to { transform: translateY(-7px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #splash svg { animation: none; }
+      }
+    </style>
+    <script type="module" crossorigin src="/arcade-airplane-web/assets/index-CyHVGa96.js"></script>
+    <link rel="stylesheet" crossorigin href="/arcade-airplane-web/assets/index-CxYYPUb7.css">
   </head>
   <body>
+    <div id="splash" role="status">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 10 L40 30 L52 38 L52 43 L37 39 L35 51 L41 54 L32 52 L23 54 L29 51 L27 39 L12 43 L12 38 L24 30 Z" fill="#eef5fb" />
+        <path d="M32 14 L35 28 L32 45 L29 28 Z" fill="#56dcf8" />
+      </svg>
+      <strong>苍穹截击</strong>
+      <span data-loading-text>正在载入高清资源…</span>
+    </div>
     <div id="app" class="app-shell">
       <div class="ambient-backdrop" aria-hidden="true"></div>
       <main id="game-stage" class="game-stage" aria-label="霓虹天穹游戏舞台">
         <div class="stage-frame">
-          <div id="preflight" role="status">
-            <strong>苍穹截击</strong>
-            <progress value="0" max="1" aria-label="载入高清资源"></progress>
-            <span>正在载入高清资源</span>
-          </div>
           <canvas id="game-canvas" width="540" height="960"></canvas>
           <div id="ui-layer" class="ui-layer"></div>
         </div>
       </main>
     </div>
+    <!-- GAME-LOADING-BOOT:START -->
+<style data-game-loading>
+#splash{position:fixed;inset:0;z-index:2147483647;transition:opacity .32s ease}
+#splash[data-loading-state="done"]{opacity:0;pointer-events:none}
+#splash [data-loading-progress]{display:flex;align-items:center;gap:10px;width:min(240px,64vw);margin-top:12px}
+#splash [data-loading-progress][hidden]{display:none}
+#splash [data-loading-progress] progress{flex:1;height:6px;accent-color:currentColor}
+#splash [data-loading-percent]{font-style:normal;font-size:12px;letter-spacing:.04em;min-width:3em;text-align:right;font-variant-numeric:tabular-nums;opacity:.88}
+#splash [data-loading-retry]{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:16px}
+#splash [data-loading-retry][hidden]{display:none}
+#splash [data-loading-error]{margin:0;font-size:13px;opacity:.9;letter-spacing:.04em}
+#splash [data-loading-retry-btn]{appearance:none;border:1px solid currentColor;background:transparent;color:inherit;padding:7px 18px;border-radius:999px;font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer}
+#splash [data-loading-retry-btn]:hover{opacity:.82}
+@media (prefers-reduced-motion:reduce){#splash{transition:none}}
+</style>
+<script data-game-loading>
+(function(){
+  var el=document.getElementById('splash');
+  if(!el||window.__GAME_LOADING__)return;
+  el.setAttribute('data-loading-state','loading');
+  var textEl=el.querySelector('[data-loading-text]')||el.querySelector('span');
+  if(textEl)textEl.setAttribute('data-loading-text','');
+  var progWrap=el.querySelector('[data-loading-progress]');
+  if(!progWrap){
+    progWrap=document.createElement('div');
+    progWrap.setAttribute('data-loading-progress','');
+    progWrap.hidden=true;
+    progWrap.innerHTML='<progress value="0" max="1" aria-label="加载进度"></progress><em data-loading-percent></em>';
+    el.appendChild(progWrap);
+  }
+  var bar=progWrap.querySelector('progress');
+  var pct=progWrap.querySelector('[data-loading-percent]');
+  var retryWrap=el.querySelector('[data-loading-retry]');
+  if(!retryWrap){
+    retryWrap=document.createElement('div');
+    retryWrap.setAttribute('data-loading-retry','');
+    retryWrap.hidden=true;
+    retryWrap.innerHTML='<p data-loading-error></p><button type="button" data-loading-retry-btn>重新加载</button>';
+    el.appendChild(retryWrap);
+  }
+  var errEl=retryWrap.querySelector('[data-loading-error]');
+  var retryBtn=retryWrap.querySelector('[data-loading-retry-btn]');
+  if(retryBtn){retryBtn.onclick=function(){location.reload();};}
+  var state='loading';
+  var slowTimer=setTimeout(function(){
+    if(state!=='loading')return;
+    el.setAttribute('data-loading-slow','true');
+    if(errEl&&!errEl.textContent)errEl.textContent='加载耗时较长，可点击重试';
+    retryWrap.hidden=false;
+  },15000);
+  function cleanup(){
+    clearTimeout(slowTimer);
+    window.removeEventListener('error',onErr,true);
+    window.removeEventListener('unhandledrejection',onRej);
+  }
+  function fail(msg){
+    if(state==='done')return;
+    state='error';
+    cleanup();
+    el.setAttribute('data-loading-state','error');
+    if(errEl)errEl.textContent=msg||'资源加载失败，请检查网络后重试';
+    retryWrap.hidden=false;
+  }
+  function onErr(e){
+    if(state!=='loading')return;
+    var t=e&&e.target;
+    if(t&&t!==window&&(t.tagName==='SCRIPT'||(t.tagName==='LINK'&&t.rel==='stylesheet'))){
+      fail('核心资源加载失败，请检查网络后重试');
+      return;
+    }
+    if(e&&e.error){fail('游戏启动异常，请点击重新加载');}
+  }
+  function onRej(){
+    if(state!=='loading')return;
+    fail('资源初始化失败，请点击重新加载');
+  }
+  window.addEventListener('error',onErr,true);
+  window.addEventListener('unhandledrejection',onRej);
+  window.__GAME_LOADING__={
+    getState:function(){return state;},
+    setMessage:function(msg){if(state==='loading'&&textEl&&msg)textEl.textContent=String(msg);},
+    setProgress:function(loaded,total,msg){
+      if(state!=='loading')return;
+      if(typeof total==='number'&&total>0&&typeof loaded==='number'&&loaded>=0){
+        var r=Math.max(0,Math.min(1,loaded/total));
+        progWrap.hidden=false;
+        if(bar)bar.value=r;
+        if(pct)pct.textContent=Math.round(r*100)+'%';
+      }
+      if(msg&&textEl)textEl.textContent=String(msg);
+    },
+    fail:fail,
+    ready:function(){
+      if(state!=='loading')return;
+      state='done';
+      cleanup();
+      var remove=function(){if(el.parentNode)el.parentNode.removeChild(el);};
+      var hide=function(){
+        el.setAttribute('data-loading-state','done');
+        el.addEventListener('transitionend',remove,{once:true});
+        setTimeout(remove,500);
+      };
+      if(typeof requestAnimationFrame==='function')requestAnimationFrame(hide);
+      else hide();
+    }
+  };
+})();
+</script>
+<!-- GAME-LOADING-BOOT:END -->
   </body>
 </html>
