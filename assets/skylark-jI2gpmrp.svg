@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1024" viewBox="-500 0 1000 1024">
+  <defs>
+    <linearGradient id="wing" x1="0" x2=".45" y2=".96">
+      <stop stop-color="#526784"/><stop offset=".4" stop-color="#f8fbff"/><stop offset=".72" stop-color="#f8fbff"/><stop offset="1" stop-color="#b0c5dd"/>
+    </linearGradient>
+    <linearGradient id="sill">
+      <stop stop-color="#17253c"/><stop offset=".14" stop-color="#b0c5dd"/><stop offset=".32" stop-color="#f8fbff"/>
+      <stop offset=".59" stop-color="#ffffff"/><stop offset=".8" stop-color="#b0c5dd"/><stop offset="1" stop-color="#526784"/>
+    </linearGradient>
+    <linearGradient id="paint" x1=".18" y1="0" x2=".73" y2="1">
+      <stop stop-color="#247add"/><stop offset=".32" stop-color="#083ca5"/><stop offset=".74" stop-color="#041535"/><stop offset="1" stop-color="#134dac"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".19" x2=".76" y1=".05" y2=".94">
+      <stop stop-color="#fff7ba"/><stop offset=".18" stop-color="#ffd461"/><stop offset=".36" stop-color="#ff9905"/>
+      <stop offset=".59" stop-color="#954409"/><stop offset=".67" stop-color="#2a1822"/><stop offset=".77" stop-color="#ffa315"/><stop offset="1" stop-color="#813b02"/>
+    </linearGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#192033"/><stop offset=".18" stop-color="#536777"/><stop offset=".35" stop-color="#26324a"/>
+      <stop offset=".57" stop-color="#aab8c6"/><stop offset=".78" stop-color="#566585"/><stop offset=".9" stop-color="#1e2e42"/><stop offset="1" stop-color="#667589"/>
+    </linearGradient>
+    <g id="side" stroke-linejoin="round">
+      <!-- Main spar, faceted sweep and segmented flaperons -->
+      <path fill="#142039" stroke="#07111f" stroke-width="11" d="M45 235L128 295 479 548 486 731 435 742 301 711 263 764 149 804 24 725Z"/>
+      <path fill="url(#wing)" stroke="#b0c5dd" stroke-width="5" d="M81 243L130 295 478 548 477 722 440 731 301 699 260 750 135 769Z"/>
+      <path fill="#526784" d="M150 507L431 664 440 731 301 699 260 750 160 767Z"/>
+      <path fill="#b0c5dd" d="M215 590L425 682 427 719 294 689 246 733Z"/>
+      <path fill="url(#paint)" d="M142 314L457 556 466 705 413 675 290 592 217 556Z"/>
+      <path fill="#f8fbff" d="M166 347L420 557 424 580 390 568Z"/>
+      <path fill="#519cef" d="M209 487L393 641 289 588Z"/>
+      <path fill="#ffbb29" d="M283 460L304 477 317 558 296 539Z"/>
+      <path fill="#243a54" d="M241 617L407 679 385 693 302 675 265 698Z"/>
+      <path fill="#d1e4f0" d="M260 631L391 677 305 663 273 681Z"/>
+      <path fill="#fff" d="M132 295L476 548 476 562 330 454Z"/>
+      <path fill="none" stroke="#273853" stroke-opacity=".76" stroke-width="4" d="M222 582L425 676M334 659L337 699M247 381L255 479 230 537"/>
+      <path fill="url(#paint)" stroke="#caddee" stroke-width="5" d="M430 534L480 474 489 720 451 731Z"/>
+      <path fill="#a4fbff" d="M465 559L481 528 482 682 470 686Z"/>
+      <!-- Detached aft plane and swept, canted fin -->
+      <path fill="url(#sill)" stroke="#11213a" stroke-width="10" d="M130 696L200 679 340 895 331 964 179 906 128 861Z"/>
+      <path fill="url(#paint)" d="M168 729L204 717 329 909 325 947 219 897Z"/>
+      <path fill="#459bff" d="M245 830L332 913 329 929 264 893Z"/>
+      <!-- Intake lip and twin nacelle -->
+      <path fill="#102034" stroke="#293b53" stroke-width="8" d="M54 354L146 303 205 391 211 690 190 882 71 891 45 655Z"/>
+      <path fill="url(#sill)" d="M58 356L139 312 185 384 89 431 55 418Z"/>
+      <path fill="#101d2b" d="M82 379L142 347 170 386 90 450Z"/>
+      <path fill="url(#paint)" d="M178 380L208 395 225 650 190 748 160 556Z"/>
+      <path fill="url(#steel)" stroke="#111b2a" stroke-width="7" d="M75 692H193L187 916 178 958H88L77 919Z"/>
+      <path fill="#152134" d="M78 865H190V885H78ZM81 904H185V923H81Z"/>
+      <path stroke="#bdd8ee" stroke-width="6" d="M88 899H177M101 925V951M122 925V951M145 925V951M166 925V951"/>
+      <path stroke="#83eeff" stroke-width="12" d="M89 956H177"/>
+      <path fill="url(#sill)" stroke="#30435d" stroke-width="6" d="M60 480L188 389 196 610 176 790 138 826 79 799 49 673Z"/>
+      <path fill="url(#paint)" d="M126 446L188 397 183 588 149 680 101 625 98 485Z"/>
+      <path fill="#8299b8" d="M79 487L159 425 138 571 102 616Z"/>
+      <path fill="none" stroke="#09172b" stroke-width="13" d="M113 499L157 470M111 529L154 500M108 558L151 529"/>
+      <path fill="#243959" d="M86 677L123 723 157 661 144 782 120 799 91 773Z"/>
+      <path fill="#9ab9d3" d="M93 706L122 741 145 692 135 764 120 784 100 761Z"/>
+      <path fill="#172437" d="M77 830H189V851H77ZM86 887H183V896H86Z"/>
+      <path fill="#95eaff" d="M116 841H163V850H116Z"/>
+      <path fill="url(#steel)" stroke="#0d1b32" stroke-width="6" d="M162 639L214 581 252 802 234 864 183 788Z"/>
+      <path fill="url(#paint)" stroke="#f8fbff" stroke-width="5" d="M170 631L208 583 246 804 232 855 190 748Z"/>
+      <path fill="#f8fbff" d="M182 619L207 593 231 774 218 765Z"/>
+      <path fill="#0b1a4c" d="M28 461L81 414 89 763 49 853 28 743Z"/>
+      <path fill="#459bff" d="M48 552L67 508 63 710 48 743Z"/>
+    </g>
+  </defs>
+  <use href="#side"/><use href="#side" transform="scale(-1 1)"/>
+  <!-- Spine and metallic radome -->
+  <path fill="url(#sill)" stroke="#22344f" stroke-width="7" d="M0 9Q63 135 80 286L92 476 53 634 49 805 0 919 -49 805 -53 634 -92 476 -80 286Q-63 135 0 9Z"/>
+  <path fill="url(#paint)" d="M0 11L30 147 0 210 -30 147Z"/>
+  <path fill="#fff" d="M0 14L4 144 0 176 -11 133Z"/>
+  <path fill="url(#paint)" d="M0 418L40 576 32 808 0 887 -32 808 -40 576Z"/>
+  <path fill="url(#sill)" d="M0 442L22 578 16 684 0 729 -16 684 -22 578Z"/>
+  <path fill="#16243c" stroke="#788eae" stroke-width="6" d="M0 166Q83 212 75 384L51 479 0 539 -51 479 -75 384Q-83 212 0 166Z"/>
+  <path fill="url(#glass)" stroke="#ffcb49" stroke-width="6" d="M0 193Q77 242 59 381L37 440 0 471 -37 440 -59 381Q-77 242 0 193Z"/>
+  <path fill="#fff" opacity=".76" d="M-3 210Q-50 264 -39 350L-24 333Q-27 253 -3 210Z"/>
+  <path fill="none" stroke="#2b2831" stroke-width="10" d="M-58 376Q0 332 58 376"/>
+  <path stroke="#fff5a1" stroke-width="4" fill="none" d="M-52 367Q0 326 52 367"/>
+  <path fill="#b2faff" d="M0 735L13 766 0 817 -13 766Z"/>
+</svg>
