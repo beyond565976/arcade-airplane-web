@@ -116,14 +116,36 @@
   var retryBtn=retryWrap.querySelector('[data-loading-retry-btn]');
   if(retryBtn){retryBtn.onclick=function(){location.reload();};}
   var state='loading';
-  var slowTimer=setTimeout(function(){
+  var STALL_MS=45000;
+  var slowMsg='加载耗时较长，可点击重试';
+  var slowTimer=0;
+  var lastRatio=-1;
+  var lastMsg=textEl?textEl.textContent:'';
+  function clearSlow(){
+    if(slowTimer){clearTimeout(slowTimer);slowTimer=0;}
+  }
+  function hideSlow(){
+    el.removeAttribute('data-loading-slow');
+    if(errEl&&errEl.textContent===slowMsg)errEl.textContent='';
+    if(state==='loading')retryWrap.hidden=true;
+  }
+  function armSlow(){
+    clearSlow();
     if(state!=='loading')return;
-    el.setAttribute('data-loading-slow','true');
-    if(errEl&&!errEl.textContent)errEl.textContent='加载耗时较长，可点击重试';
-    retryWrap.hidden=false;
-  },15000);
+    slowTimer=setTimeout(function(){
+      if(state!=='loading')return;
+      el.setAttribute('data-loading-slow','true');
+      if(errEl&&!errEl.textContent)errEl.textContent=slowMsg;
+      retryWrap.hidden=false;
+    },STALL_MS);
+  }
+  function bumpSlow(){
+    hideSlow();
+    armSlow();
+  }
+  armSlow();
   function cleanup(){
-    clearTimeout(slowTimer);
+    clearSlow();
     window.removeEventListener('error',onErr,true);
     window.removeEventListener('unhandledrejection',onRej);
   }
@@ -131,6 +153,7 @@
     if(state==='done')return;
     state='error';
     cleanup();
+    el.removeAttribute('data-loading-slow');
     el.setAttribute('data-loading-state','error');
     if(errEl)errEl.textContent=msg||'资源加载失败，请检查网络后重试';
     retryWrap.hidden=false;
@@ -152,16 +175,28 @@
   window.addEventListener('unhandledrejection',onRej);
   window.__GAME_LOADING__={
     getState:function(){return state;},
-    setMessage:function(msg){if(state==='loading'&&textEl&&msg)textEl.textContent=String(msg);},
+    setMessage:function(msg){
+      if(state!=='loading'||!msg)return;
+      var s=String(msg);
+      if(textEl)textEl.textContent=s;
+      if(s!==lastMsg){lastMsg=s;bumpSlow();}
+    },
     setProgress:function(loaded,total,msg){
       if(state!=='loading')return;
+      var advanced=false;
+      if(msg){
+        var s=String(msg);
+        if(textEl)textEl.textContent=s;
+        if(s!==lastMsg){lastMsg=s;lastRatio=-1;advanced=true;}
+      }
       if(typeof total==='number'&&total>0&&typeof loaded==='number'&&loaded>=0){
         var r=Math.max(0,Math.min(1,loaded/total));
         progWrap.hidden=false;
         if(bar)bar.value=r;
         if(pct)pct.textContent=Math.round(r*100)+'%';
+        if(r>lastRatio){lastRatio=r;advanced=true;}
       }
-      if(msg&&textEl)textEl.textContent=String(msg);
+      if(advanced)bumpSlow();
     },
     fail:fail,
     ready:function(){
